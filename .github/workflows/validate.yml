@@ -1,0 +1,31 @@
+name: Structure checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+      - name: Check synthetic example with trusted validator
+        run: python3 scripts/check_results.py examples/synthetic-result.json
+      - uses: actions/checkout@v6
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          path: submitted
+          persist-credentials: false
+      - name: Check public result envelopes only (no submitted code execution)
+        run: |
+          if [ -d submitted ]; then
+            python3 scripts/check_results.py submitted/results
+          else
+            python3 scripts/check_results.py results
+          fi

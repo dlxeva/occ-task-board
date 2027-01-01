@@ -1,0 +1,25 @@
+name: Submit a result
+description: Submit a structured result for a confirmed claim.
+title: '[Result] '
+labels: ['type:result', 'status:in-review']
+body:
+  - type: input
+    id: unit
+    attributes:
+      label: Confirmed unit issue link
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result JSON or pull request link
+      description: Use schemas/result.schema.json; only public authorized outputs and evidence. Do not include secrets or private traces.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Checklist self-audit, effort and any uncertainty
+      description: The requester, not the submitter, decides acceptance and adoption.
+    validations:
+      required: true

@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "unit_issue": 1,
+  "attempt_id": "example-only",
+  "tool_locus": "manual",
+  "work_minutes": 2,
+  "output": {"catalog_number": "SYNTHETIC-001", "year": 1900},
+  "evidence": ["Fictional card, line 1 — not a real source"],
+  "self_check": "Example only. No accepted work or adoption."
+}

@@ -1,0 +1,38 @@
+name: Define a unit
+description: One independently verifiable piece of an approved request.
+title: '[Unit] '
+labels: ['type:unit', 'status:blocked', 'needs-verifier']
+body:
+  - type: input
+    id: request
+    attributes:
+      label: Approved request issue link
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Exact public input and license
+      description: Include a version and a stable reference; no sensitive data.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Required structured output fields and format
+    validations:
+      required: true
+  - type: textarea
+    id: rubric
+    attributes:
+      label: Acceptance checklist and evidence
+      description: Include objective checks, human judgment, and expected work/review time.
+    validations:
+      required: true
+  - type: textarea
+    id: verifier
+    attributes:
+      label: Reviewer, claim deadline and calibration evidence
+      description: Explicit reviewer commitment is required before opening.
+    validations:
+      required: true

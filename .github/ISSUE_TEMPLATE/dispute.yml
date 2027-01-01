@@ -1,0 +1,24 @@
+name: Dispute or correct a decision
+description: Document an issue with the rubric or decision using public evidence.
+title: '[Dispute] '
+labels: ['type:dispute', 'status:in-review']
+body:
+  - type: input
+    id: unit
+    attributes:
+      label: Unit / result issue link
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Decision, rubric criterion and evidence
+      description: Focus on evidence, not people. Do not post private or sensitive information.
+    validations:
+      required: true
+  - type: textarea
+    id: remedy
+    attributes:
+      label: Requested correction
+    validations:
+      required: true

@@ -1,0 +1,36 @@
+name: Propose a public need
+description: Propose a candidate request, not an active pilot.
+title: '[Request] '
+labels: ['type:request', 'status:blocked']
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Do not post private data, secrets, credentials, or unauthorized source material.
+  - type: textarea
+    id: need
+    attributes:
+      label: Public-interest need and beneficiary
+      description: What will change if this work is done?
+    validations:
+      required: true
+  - type: textarea
+    id: permission
+    attributes:
+      label: Public source and processing / distribution permission
+      description: Link to public source and license or requester authorization; unknown remains blocked.
+    validations:
+      required: true
+  - type: textarea
+    id: adoption
+    attributes:
+      label: Adoption commitment (five items)
+      description: Destination, expected publication time, acceptance/adoption roles, output format sign-off, measured/calibrated/assumed manual minutes per unit. Unknown means not selected.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Proposed unit and acceptance checks
+      description: What can be verified in two minutes, and what requires judgment?
+    validations:
+      required: true
