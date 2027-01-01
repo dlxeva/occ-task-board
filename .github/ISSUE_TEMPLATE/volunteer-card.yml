@@ -1,0 +1,84 @@
+name: 志愿者硬件与空闲卡 · Volunteer hardware and availability card
+description: 登记你愿意用来互助的自有硬件或自费云/API，以及可协助的任务类型。机器人按此匹配请求。
+title: "[志愿者] "
+labels: ["type:volunteer", "status:available"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **中文**：请只登记你自己控制的资源。不要填写任何账号、API Key 或订阅额度。
+        用个人消费级 AI 订阅替别人跑任务不被允许。运行他人代码时请默认使用 Docker 且关闭网络，只处理可公开数据。
+
+        **English**: Register only resources you control. Do not include accounts, API keys, or subscription quota.
+        Running jobs for others through personal consumer AI subscriptions is not allowed. When running others' code, use Docker with networking off by default, and only public/shareable data.
+  - type: checkboxes
+    id: help_types
+    attributes:
+      label: 可协助类型 / Help types
+      options:
+        - label: run-job 运行作业
+          required: false
+        - label: pr-help 协助 PR / 修代码
+          required: false
+        - label: other 其他
+          required: false
+    validations:
+      required: true
+  - type: input
+    id: gpu_type
+    attributes:
+      label: GPU 类型 / GPU type
+      description: 例如 NVIDIA RTX 3090、无 GPU。可写多块卡中你愿意提供的那一块。
+      placeholder: NVIDIA RTX 3090
+    validations:
+      required: true
+  - type: dropdown
+    id: vram
+    attributes:
+      label: 可用显存 / Available VRAM
+      options:
+        - 不需要 GPU / No GPU
+        - 8 GB
+        - 12 GB
+        - 16 GB
+        - 24 GB
+        - 48 GB
+        - 80 GB+
+    validations:
+      required: true
+  - type: input
+    id: hours_per_week
+    attributes:
+      label: 每周可投入小时 / Hours available per week
+      placeholder: "6"
+    validations:
+      required: true
+  - type: textarea
+    id: availability
+    attributes:
+      label: 空闲时间说明 / Availability notes
+      description: 例如工作日晚上、周末。不要写精确住址或私人行程。
+    validations:
+      required: true
+  - type: dropdown
+    id: resource_locus
+    attributes:
+      label: 资源来源 / Resource source
+      options:
+        - 自有硬件 / Own hardware
+        - 自费云或 API / Self-paid cloud or API
+        - 自有硬件 + 自费云或 API / Own hardware and self-paid cloud or API
+        - 仅时间协助（改代码 / PR） / Time only (code / PR help)
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 确认事项 / Confirmations
+      options:
+        - label: 我使用自有硬件或自费云/API，不使用个人消费级 AI 订阅替他人跑任务。 / I use own hardware or self-paid cloud/API, not a personal consumer AI subscription on others' behalf.
+          required: true
+        - label: 我不会索取或使用请求方的任何账号凭证。 / I will not ask for or use any requester account credentials.
+          required: true
+        - label: 运行他人代码时，我默认使用 Docker 并关闭网络，且只处理可公开或已授权分享的数据。 / When running others' code I default to Docker with networking off, and only public or authorized-share data.
+          required: true

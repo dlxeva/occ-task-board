@@ -1,24 +1,28 @@
-name: Dispute or correct a decision
-description: Document an issue with the rubric or decision using public evidence.
-title: '[Dispute] '
-labels: ['type:dispute', 'status:in-review']
+name: 争议或更正 · Dispute or correction
+description: 用公开证据说明验收或规则问题，不针对个人。
+title: "[争议] "
+labels: ["type:dispute", "status:in-review"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **中文**：针对证据和规则，不针对个人。不要提交隐私或敏感信息。
+        **English**: Focus on evidence and rules, not people. Do not post private or sensitive information.
   - type: input
     id: unit
     attributes:
-      label: Unit / result issue link
+      label: 相关 Issue 链接 / Related issue link
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: Decision, rubric criterion and evidence
-      description: Focus on evidence, not people. Do not post private or sensitive information.
+      label: 决定、规则条款与证据 / Decision, rule, and evidence
     validations:
       required: true
   - type: textarea
     id: remedy
     attributes:
-      label: Requested correction
+      label: 请求的更正 / Requested correction
     validations:
       required: true
