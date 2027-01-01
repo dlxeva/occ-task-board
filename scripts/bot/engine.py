@@ -39,6 +39,7 @@ from .state import (
     parse_claim_meta,
     parse_iso,
     render_claim_meta,
+    render_claim_release_meta,
 )
 from .stats import collect_stats, render_stats_comment
 
@@ -54,6 +55,7 @@ class BoardClient(Protocol):
     def assign(self, number: int, login: str) -> bool: ...
     def unassign(self, number: int, login: str) -> None: ...
     def close_issue(self, number: int, reason: str) -> None: ...
+    def reopen_issue(self, number: int) -> None: ...
     def ensure_labels(self, names: list[str]) -> None: ...
     def create_issue(self, title: str, body: str, labels: list[str]) -> dict: ...
     def list_pull_files(self, number: int) -> list[dict]: ...
@@ -257,6 +259,13 @@ class Engine:
         if claimer and submitter != claimer and submitter not in assignees:
             self.client.add_comment(number, "只有当前认领人可以提交该请求的结果。 / Only the current claimer can submit this result.")
             return
+        if not self._can_mark_submitted(request):
+            self.client.add_comment(
+                number,
+                "对应请求当前不接受新的提交，已接受或已拒绝的决定不会被结果评论改写。 / "
+                "The linked request is not awaiting a submission; accepted or rejected decisions are not overwritten.",
+            )
+            return
         self._mark_submitted(request, submitter)
         self.client.add_comment(number, submitted_comment(submitter))
 
@@ -315,7 +324,11 @@ class Engine:
         number = int(issue["number"])
         self.client.unassign(number, actor)
         self.client.set_status(number, "status:open", issue_labels(issue))
-        self.client.add_comment(number, f"@{sanitize_login(actor) or 'unknown'} 已取消认领，请求回到开放队列。 / unclaimed; the request is open again.")
+        self.client.add_comment(
+            number,
+            f"@{sanitize_login(actor) or 'unknown'} 已取消认领，请求回到开放队列。 / unclaimed; the request is open again.\n"
+            f"{render_claim_release_meta()}",
+        )
 
     def _do_done(self, issue: dict, comment: dict, actor: str) -> None:
         parsed = parse_student_result(comment.get("body"))
@@ -324,7 +337,15 @@ class Engine:
             return
         self._mark_submitted(issue, actor)
 
+    def _can_mark_submitted(self, request: dict) -> bool:
+        if request.get("state") == "closed":
+            return False
+        status = current_status(issue_labels(request))
+        return status in {"status:claimed", "status:rework"}
+
     def _mark_submitted(self, request: dict, submitter: str) -> None:
+        if not self._can_mark_submitted(request):
+            return
         number = int(request["number"])
         self.client.set_status(number, "status:submitted", issue_labels(request))
         self.client.add_comment(number, submitted_comment(submitter))
@@ -346,6 +367,8 @@ class Engine:
         comments = self.client.list_comments(number)
         claimer, _deadline = parse_claim_meta(comments)
         next_status = "status:rework" if claimer else "status:open"
+        if issue.get("state") == "closed":
+            self.client.reopen_issue(number)
         self.client.set_status(number, next_status, issue_labels(issue))
         self.client.add_comment(number, rework_comment())
 
@@ -368,7 +391,10 @@ class Engine:
                 if claimer:
                     self.client.unassign(int(issue["number"]), claimer)
                 self.client.set_status(int(issue["number"]), "status:open", labels)
-                self.client.add_comment(int(issue["number"]), stale_release_comment(claimer))
+                self.client.add_comment(
+                    int(issue["number"]),
+                    stale_release_comment(claimer) + "\n" + render_claim_release_meta(),
+                )
 
     def post_stats(self, stamp: str) -> None:
         issues = []

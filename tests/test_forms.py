@@ -29,7 +29,7 @@ class FormParsingTests(unittest.TestCase):
     def test_volunteer_card(self):
         parsed = parse_volunteer_card(VOLUNTEER_CARD)
         self.assertTrue(parsed["complete"], parsed["missing"])
-        self.assertIn("run-job", parsed["help_types"])
+        self.assertEqual(parsed["help_types"], {"run-job"})
         self.assertEqual(parsed["vram_gb"], 24)
 
     def test_result_requires_logs_seed_environment_checksums(self):
@@ -40,6 +40,38 @@ class FormParsingTests(unittest.TestCase):
         self.assertIn("seed", incomplete["missing"])
         self.assertIn("environment", incomplete["missing"])
         self.assertIn("checksums", incomplete["missing"])
+
+    def test_blank_result_sections_are_not_filled_from_the_whole_body(self):
+        body = """
+### 对应请求 Issue 链接 / Request issue link
+
+https://github.com/dlxeva/occ-task-board/issues/1
+
+### 运行日志 / Logs
+
+_No response_
+
+### 随机种子 / Random seed
+
+_No response_
+
+### 环境信息 / Environment info
+
+_No response_
+
+### 输出校验和 / Output checksums
+
+sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa metrics.json
+
+### 产出位置或摘要 / Output location or summary
+
+metrics.json
+"""
+        parsed = parse_student_result(body)
+        self.assertFalse(parsed["complete"])
+        self.assertIn("logs", parsed["missing"])
+        self.assertIn("seed", parsed["missing"])
+        self.assertIn("environment", parsed["missing"])
 
     def test_vram_none(self):
         self.assertEqual(parse_vram_gb("不需要 GPU / No GPU"), 0)

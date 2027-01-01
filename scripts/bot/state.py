@@ -7,12 +7,13 @@ from datetime import datetime, timedelta, timezone
 
 from .constants import CLAIM_HOURS_DEFAULT, STALE_IDLE_HOURS
 from .forms import parse_deadline
-from .safety import as_untrusted_text, sanitize_login
+from .safety import as_untrusted_text, is_bot_login, sanitize_login
 
 META_RE = re.compile(
     r"<!--\s*occ-board\s+claim_user=(?P<user>[A-Za-z0-9-]+)\s+"
     r"claim_deadline=(?P<deadline>[0-9T:\-Z]+)\s*-->"
 )
+RELEASE_RE = re.compile(r"<!--\s*occ-board\s+claim_released=1\s*-->")
 
 
 def isoformat(moment: datetime) -> str:
@@ -50,11 +51,29 @@ def render_claim_meta(user: str, deadline: datetime) -> str:
     return f"<!-- occ-board claim_user={login} claim_deadline={isoformat(deadline)} -->"
 
 
+def render_claim_release_meta() -> str:
+    return "<!-- occ-board claim_released=1 -->"
+
+
+def _comment_login(comment: dict) -> str:
+    user = comment.get("user") or {}
+    if isinstance(user, dict):
+        return as_untrusted_text(user.get("login"))
+    return ""
+
+
 def parse_claim_meta(comments: list[dict]) -> tuple[str | None, datetime | None]:
+    """Read claim state only from the manager bot. Later release markers clear it."""
     user = None
     deadline = None
     for comment in comments:
+        if not is_bot_login(_comment_login(comment)):
+            continue
         body = as_untrusted_text(comment.get("body"))
+        if RELEASE_RE.search(body):
+            user = None
+            deadline = None
+            continue
         match = META_RE.search(body)
         if match:
             user = sanitize_login(match.group("user"))

@@ -87,6 +87,19 @@ class FakeGitHub:
         self.issues[int(number)]["state"] = "closed"
         self.closed[int(number)] = reason
 
+    def reopen_issue(self, number: int) -> None:
+        self.issues[int(number)]["state"] = "open"
+        self.closed.pop(int(number), None)
+
+    def add_user_comment(self, number: int, login: str, body: str) -> dict:
+        comment = {
+            "body": body,
+            "user": {"login": login},
+            "created_at": "2027-01-01T02:00:00Z",
+        }
+        self.comments.setdefault(int(number), []).append(comment)
+        return comment
+
     def ensure_labels(self, names: list[str]) -> None:
         self.labels_ensured.extend(names)
 

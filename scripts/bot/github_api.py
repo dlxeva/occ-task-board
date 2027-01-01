@@ -151,6 +151,13 @@ class GitHubClient:
             payload={"state": "closed", "state_reason": state_reason},
         )
 
+    def reopen_issue(self, number: int) -> None:
+        self._request(
+            "PATCH",
+            f"/repos/{self.repo}/issues/{int(number)}",
+            payload={"state": "open"},
+        )
+
     def ensure_label(self, name: str) -> None:
         spec = LABEL_SPECS.get(name)
         color, description = spec if spec else ("C5DEF5", "")

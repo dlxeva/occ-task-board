@@ -227,7 +227,7 @@ def parse_student_request(body: object) -> dict:
 def parse_volunteer_card(body: object) -> dict:
     fields = extract_fields(body, VOLUNTEER_FIELDS)
     missing = missing_required(fields, REQUIRED_VOLUNTEER)
-    help_types = parse_help_types(fields.get("help_types", "") + "\n" + as_untrusted_text(body))
+    help_types = parse_help_types("\n".join(checked_items(fields.get("help_types", "") or body)))
     if not help_types:
         missing.append("help_types")
     missing.extend(volunteer_confirmations_ok(body))
@@ -281,10 +281,9 @@ def _loose_field(text: str, aliases: tuple[str, ...]) -> str:
     for alias in aliases:
         pattern = re.compile(rf"(?im)^(?:#+\s*)?(?:{re.escape(alias)})\s*[:：]\s*(.+)$")
         match = pattern.search(text)
-        if match and match.group(1).strip():
-            return match.group(1).strip()
-    if any(alias.lower() in text.lower() for alias in aliases) and "sha256" in text.lower():
-        return text
+        value = match.group(1).strip() if match else ""
+        if value and not _blank(value):
+            return value
     return ""
 
 
