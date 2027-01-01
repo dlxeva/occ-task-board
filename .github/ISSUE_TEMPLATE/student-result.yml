@@ -1,0 +1,56 @@
+name: 提交互助结果 · Submit mutual-aid result
+description: 认领人提交运行日志、随机种子、环境信息和输出校验和。缺项会被机器人退回。
+title: "[结果] "
+labels: ["type:student-result", "status:submitted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **中文**：结果必须包含日志、随机种子、环境信息和输出校验和。不要提交密钥或个人数据。
+        只有原请求人的 `/accept` 或 `/reject` 算验收。结构齐全不等于结果正确。
+
+        **English**: Results must include logs, random seed, environment info, and output checksums. Do not submit secrets or personal data.
+        Only the original requester's `/accept` or `/reject` counts as acceptance. Completeness is not correctness.
+  - type: input
+    id: request_link
+    attributes:
+      label: 对应请求 Issue 链接 / Request issue link
+      placeholder: https://github.com/dlxeva/occ-task-board/issues/1
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 运行日志 / Logs
+      description: 粘贴关键日志，或给出公开可访问的日志链接。不要包含密钥。
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: 随机种子 / Random seed
+      description: 若任务无随机性，写 `none` 并说明原因。
+      placeholder: "42"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境信息 / Environment info
+      description: OS、Python/CUDA 版本、GPU 型号、Docker 镜像名等。不要写主机名、内网地址或账号。
+    validations:
+      required: true
+  - type: textarea
+    id: checksums
+    attributes:
+      label: 输出校验和 / Output checksums
+      description: 每个主要输出文件一行，例如 `sha256:abcd...  metrics.json`。
+    validations:
+      required: true
+  - type: textarea
+    id: outputs
+    attributes:
+      label: 产出位置或摘要 / Output location or summary
+      description: 公开链接、PR 链接或结果摘要。
+    validations:
+      required: true

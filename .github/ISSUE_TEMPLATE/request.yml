@@ -1,36 +1,37 @@
-name: Propose a public need
-description: Propose a candidate request, not an active pilot.
-title: '[Request] '
-labels: ['type:request', 'status:blocked']
+name: 可选·公益需求草案 · Optional public-interest request
+description: 可选轨道。不阻塞学生互助请求，也不需要维护者先批准才能发学生请求。
+title: "[公益需求] "
+labels: ["type:request", "status:blocked"]
 body:
   - type: markdown
     attributes:
-      value: This is public. Do not post private data, secrets, credentials, or unauthorized source material.
+      value: |
+        **中文**：这是可选的公益轨道，沿用早期 OCC 任务板设想。它**不会**阻塞学生互助请求。
+        公开内容，不要提交隐私数据、密钥或未授权材料。目前没有试点、没有已接受结果。
+
+        **English**: Optional public-interest track from the earlier OCC task-board sketch. It does **not** block student mutual-aid requests.
+        Public only. No pilot and no accepted results yet.
   - type: textarea
     id: need
     attributes:
-      label: Public-interest need and beneficiary
-      description: What will change if this work is done?
+      label: 公益需求与受益方 / Public-interest need and beneficiary
     validations:
       required: true
   - type: textarea
     id: permission
     attributes:
-      label: Public source and processing / distribution permission
-      description: Link to public source and license or requester authorization; unknown remains blocked.
+      label: 公开来源与处理/分发许可 / Public source and permission
     validations:
       required: true
   - type: textarea
     id: adoption
     attributes:
-      label: Adoption commitment (five items)
-      description: Destination, expected publication time, acceptance/adoption roles, output format sign-off, measured/calibrated/assumed manual minutes per unit. Unknown means not selected.
+      label: 采用承诺（五项） / Adoption commitment (five items)
     validations:
       required: true
   - type: textarea
     id: checks
     attributes:
-      label: Proposed unit and acceptance checks
-      description: What can be verified in two minutes, and what requires judgment?
+      label: 建议单元与验收检查 / Proposed unit and acceptance checks
     validations:
       required: true

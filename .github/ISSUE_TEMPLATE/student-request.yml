@@ -1,0 +1,107 @@
+name: 学生算力/协助请求 · Student compute or help request
+description: 项目卡住或需要代跑实验/推理/训练，或需要协助改代码、修 PR。轻量表单，无需维护者人工审核。
+title: "[互助] "
+labels: ["type:student-request", "status:needs-info"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **中文**：这是公开看板。请只提交可公开或你有权分享的代码与数据。不要粘贴密钥、账号、成绩、学号、聊天记录或其他个人数据。
+        本仓库的 GitHub Actions **不会**执行你提交的任何代码；志愿者只在自己的机器上运行作业。
+        用个人消费级 AI 订阅（如 ChatGPT / Claude 套餐）替别人跑任务不被允许；自有硬件或自费云/API 可以。
+        协助跑实验、修 bug 可以；代做计分作业或学位论文核心写作不可以。
+
+        **English**: Public board. Share only code and data that can be public or that you have rights to share. Do not paste secrets, accounts, grades, student IDs, chat logs, or other personal data.
+        GitHub Actions in this repository **never** execute submitted code; volunteers run jobs on their own machines.
+        Running jobs for others through personal consumer AI subscriptions is not allowed; own hardware or self-paid cloud/API is fine.
+        Running experiments or fixing bugs is OK; doing someone's graded coursework or thesis core writing is not.
+  - type: dropdown
+    id: task_type
+    attributes:
+      label: 任务类型 / Task type
+      description: run-job = 代跑实验/推理/训练；pr-help = 协助改代码或修 PR；other = 其他互助。
+      options:
+        - run-job 运行作业
+        - pr-help 协助 PR / 修代码
+        - other 其他
+    validations:
+      required: true
+  - type: input
+    id: repo_link
+    attributes:
+      label: 仓库或代码链接 / Repository or code link
+      description: 公开可访问的仓库、gist 或代码页面。不要使用需要登录才能打开的私密分享链接。
+      placeholder: https://github.com/example/project
+    validations:
+      required: true
+  - type: textarea
+    id: what_to_run
+    attributes:
+      label: 需要做什么 / What to run or help with
+      description: 写清命令意图、入口脚本名称、输入输出位置。这里的文字只是说明，看板机器人不会执行其中任何命令。
+    validations:
+      required: true
+  - type: input
+    id: gpu_type
+    attributes:
+      label: GPU 类型 / GPU type
+      description: 例如 NVIDIA RTX 4090、A100、无 GPU / CPU only。没有特殊要求可写“无”。
+      placeholder: NVIDIA RTX 4090 或 CPU only
+    validations:
+      required: true
+  - type: dropdown
+    id: vram
+    attributes:
+      label: 显存需求 / VRAM needed
+      options:
+        - 不需要 GPU / No GPU
+        - 8 GB
+        - 12 GB
+        - 16 GB
+        - 24 GB
+        - 48 GB
+        - 80 GB+
+    validations:
+      required: true
+  - type: input
+    id: est_hours
+    attributes:
+      label: 预计耗时（小时） / Estimated hours
+      description: 志愿者机器上的粗略估计，例如 2 或 0.5。
+      placeholder: "2"
+    validations:
+      required: true
+  - type: input
+    id: data_size
+    attributes:
+      label: 数据规模 / Data size
+      description: 例如 500 MB、12 GB、仅代码无额外数据。
+      placeholder: 2 GB
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: 截止日期 / Deadline
+      description: 使用 YYYY-MM-DD（UTC）。过期后机器人会把未完成的认领释放回队列。
+      placeholder: "2027-01-15"
+    validations:
+      required: true
+  - type: textarea
+    id: expected_outputs
+    attributes:
+      label: 期望产出 / Expected outputs
+      description: 例如日志、指标表、模型文件校验和、PR 链接。验收由你本人用 /accept 或 /reject 决定。
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 确认事项 / Confirmations
+      options:
+        - label: 代码和数据可以公开，或我有权分享给志愿者。 / Code and data can be public, or I have rights to share them.
+          required: true
+        - label: 本次求助已被课程或导师允许（如适用）。 / This help is allowed by my course or advisor (if applicable).
+          required: true
+        - label: 我没有提交密钥、账号凭证或个人敏感数据。 / I have not included secrets, credentials, or personal sensitive data.
+          required: true

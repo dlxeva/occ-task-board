@@ -29,3 +29,13 @@ jobs:
           else
             python3 scripts/check_results.py results
           fi
+  bot-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run manager-bot unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check manager workflow safety constraints
+        run: python3 scripts/check_workflows.py

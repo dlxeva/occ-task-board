@@ -1,25 +1,28 @@
-name: Submit a result
-description: Submit a structured result for a confirmed claim.
-title: '[Result] '
-labels: ['type:result', 'status:in-review']
+name: 可选·公益结果信封 · Optional public-interest result
+description: 可选轨道的结构化结果。学生互助请用「提交互助结果」表单。
+title: "[公益结果] "
+labels: ["type:result", "status:in-review"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **中文**：可选公益轨道。JSON 需符合 `schemas/result.schema.json`。结构通过不等于语义验收。
+        **English**: Optional public-interest track. JSON must match `schemas/result.schema.json`. Structure checks are not semantic acceptance.
   - type: input
     id: unit
     attributes:
-      label: Confirmed unit issue link
+      label: 单元 Issue 链接 / Unit issue link
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
-      label: Result JSON or pull request link
-      description: Use schemas/result.schema.json; only public authorized outputs and evidence. Do not include secrets or private traces.
+      label: 结果 JSON 或 PR 链接 / Result JSON or pull request link
     validations:
       required: true
   - type: textarea
     id: check
     attributes:
-      label: Checklist self-audit, effort and any uncertainty
-      description: The requester, not the submitter, decides acceptance and adoption.
+      label: 自检、耗时与不确定处 / Self-audit, effort, uncertainty
     validations:
       required: true

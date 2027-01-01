@@ -1,38 +1,41 @@
-name: Define a unit
-description: One independently verifiable piece of an approved request.
-title: '[Unit] '
-labels: ['type:unit', 'status:blocked', 'needs-verifier']
+name: 可选·公益工作单元 · Optional public-interest unit
+description: 可选轨道的可独立验收单元。不阻塞学生互助请求。
+title: "[单元] "
+labels: ["type:unit", "status:blocked", "needs-verifier"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **中文**：可选公益轨道。学生互助请改用「学生算力/协助请求」表单。
+        **English**: Optional public-interest track. For student help, use the student request form instead.
   - type: input
     id: request
     attributes:
-      label: Approved request issue link
+      label: 对应公益需求链接 / Public-interest request link
     validations:
       required: true
   - type: textarea
     id: input
     attributes:
-      label: Exact public input and license
-      description: Include a version and a stable reference; no sensitive data.
+      label: 精确公开输入与许可 / Exact public input and license
     validations:
       required: true
   - type: textarea
     id: output
     attributes:
-      label: Required structured output fields and format
+      label: 结构化输出字段 / Required structured output fields
     validations:
       required: true
   - type: textarea
     id: rubric
     attributes:
-      label: Acceptance checklist and evidence
-      description: Include objective checks, human judgment, and expected work/review time.
+      label: 验收清单与证据 / Acceptance checklist and evidence
     validations:
       required: true
   - type: textarea
     id: verifier
     attributes:
-      label: Reviewer, claim deadline and calibration evidence
-      description: Explicit reviewer commitment is required before opening.
+      label: 验收说明 / Review notes
+      description: 可选轨道仍可由请求人用 /accept 或 /reject 验收；看板没有人工维护者审核步骤。
     validations:
       required: true
